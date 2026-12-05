@@ -1,0 +1,21 @@
+# DNSFix DNS in CI (src/goto.ts ciChecks). Checks a DNS config file in a pull request before it goes live:
+# two SPF records, SPF over 10 lookups, DMARC weakened or missing, dangling CNAMEs, MX, CAA, CNAME clashes.
+# Read-only: it sends the file to DNSFix and comments the result. It never changes any DNS.
+name: DNSFix DNS record check
+description: Check a DNS config file (zone file, OctoDNS, DNSControl, Terraform) for record mistakes before merge.
+author: DNSFix™
+branding: { icon: check-circle, color: blue }
+inputs:
+  api-key:   { description: "DNSFix API key (store it as a repository secret, never in the file)", required: true }
+  domain:    { description: "The domain the file describes, e.g. example.com", required: true }
+  file:      { description: "Path to the config file in the repository", required: true }
+  format:    { description: "zone, octodns, dnscontrol or terraform (guessed when left out)", required: false, default: "" }
+  save:      { description: "true saves this file for the daily drift check (use on pushes to your main branch)", required: false, default: "false" }
+  comment:   { description: "true posts the result as a pull request comment", required: false, default: "true" }
+  fail-on-error: { description: "true fails the job when a check fails", required: false, default: "true" }
+  api-url:   { description: "DNSFix app address", required: false, default: "https://app.dnsfix.com" }
+outputs:
+  failed: { description: "Number of failed checks" }
+runs:
+  using: node20
+  main: index.mjs
