@@ -1,4 +1,4 @@
-<p><img src="assets/dnsfix-wordmark.svg" alt="DNSFix™: Your domain, checked and fixed." width="320"></p>
+<p><img src="assets/dnsfix-wordmark.svg" alt="DNSFix™: Your domain, watched and fixed." width="320"></p>
 
 # DNSFix™ DNS record check
 
